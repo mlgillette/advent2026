@@ -17,12 +17,17 @@ public class DayOne {
                 inputLines.stream().map(Integer::parseInt).collect(Collectors.toList());
 
         List<Integer> mostCommon = Common.threeMostCommon(input, (a, b) -> a.count() - b.count());
-
-        int i = 1;
+        List<Integer> leastCommon = Common.threeMostCommon(input, (a, b) -> b.count() - a.count());
+        int mostProduct = 1;
         for (Integer x : mostCommon) {
-            i = i * x;
+            mostProduct = mostProduct * x;
         }
 
-        System.out.println(i);
+        int leastProduct = 1;
+        for (Integer x : leastCommon) {
+            leastProduct = leastProduct * x;
+        }
+
+        System.out.println(String.format("Most common: %d, Least common: %d", mostProduct, leastProduct));
     }
 }
